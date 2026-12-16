@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulador de hipotecas</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script defer src="assets/js/simulation.js"></script>
+  <script defer src="assets/js/app.js"></script>
+</head>
+<body>
+  <svg class="icon-definitions" width="0" height="0" aria-hidden="true">
+    <symbol id="icon-calculator" viewBox="0 0 24 24">
+      <rect x="5" y="3" width="14" height="18" rx="2"/>
+      <path d="M8 7h8M8 12h1m6 0h1m-8 4h1m6 0h1"/>
+    </symbol>
+    <symbol id="icon-bank" viewBox="0 0 24 24">
+      <path d="m3 9 9-5 9 5M4 10h16M6 10v7m6-7v7m6-7v7M4 19h16"/>
+    </symbol>
+    <symbol id="icon-wallet" viewBox="0 0 24 24">
+      <path d="M20 7V5H6a3 3 0 0 0 0 6h13a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H6a3 3 0 0 1-3-3V8m18 6h-5a1 1 0 0 0 0 2h5"/>
+    </symbol>
+    <symbol id="icon-products" viewBox="0 0 24 24">
+      <rect x="4" y="5" width="16" height="15" rx="2"/>
+      <path d="M4 9h16m-11 5h6"/>
+    </symbol>
+    <symbol id="icon-catalog" viewBox="0 0 24 24">
+      <path d="M12 6C9 4.5 6 4.5 3 6v13c3-1.5 6-1.5 9 0 3-1.5 6-1.5 9 0V6c-3-1.5-6-1.5-9 0Zm0 0v13"/>
+      <path d="M6 9h3m-3 3h3m6-3h3m-3 3h3"/>
+    </symbol>
+    <symbol id="icon-summary" viewBox="0 0 24 24">
+      <path d="M4 4v16h16M9 16v-4m5 4V8m5 8v-6"/>
+    </symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="16" rx="2"/>
+      <path d="M8 3v4m8-4v4M3 10h18"/>
+    </symbol>
+    <symbol id="icon-add" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M8 12h8m-4-4v8"/>
+    </symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24">
+      <path d="M4 6h16M9 6V3h6v3m3 0-1 15H7L6 6m4 4v7m4-7v7"/>
+    </symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24">
+      <path d="m4 20 4-1 12-12-3-3L5 16l-1 4Zm11-14 3 3"/>
+    </symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="12" height="12" rx="2"/>
+      <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+    </symbol>
+    <symbol id="icon-restore" viewBox="0 0 24 24">
+      <path d="M4 11a8 8 0 1 1 2 7M4 6v5h5"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="m5 12 4 4L19 6"/>
+    </symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 11v5m0-8h.01"/>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18"/>
+    </symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24">
+      <path d="m6 9 6 6 6-6"/>
+    </symbol>
+    <symbol id="icon-profile" viewBox="0 0 24 24">
+      <rect x="4" y="3" width="16" height="18" rx="2"/>
+      <circle cx="12" cy="9" r="2"/>
+      <path d="M8 17v-1a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3v1"/>
+    </symbol>
+    <symbol id="icon-guide" viewBox="0 0 24 24">
+      <path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v14"/>
+    </symbol>
+    <symbol id="icon-arrow-up" viewBox="0 0 24 24">
+      <path d="m6 11 6-6 6 6M12 5v14"/>
+    </symbol>
+  </svg>
+  <main>
+    <header class="page-header">
+      <div class="page-header-title">
+        <h1 id="page-title"><span aria-hidden="true">🏠</span> Simulador de hipotecas</h1>
+        <div class="page-header-actions">
+          <span id="local-data-status" role="status"></span>
+          <button id="open-data" class="secondary" type="button" aria-haspopup="dialog"><svg class="ui-icon" aria-hidden="true"><use href="#icon-profile"></use></svg> Mis datos</button>
+        </div>
+      </div>
+      <div class="page-description">
+        <p>Estima <strong>cuánto puedes financiar</strong> y <strong>qué ahorro necesitas para comprar</strong>. El simulador calcula el préstamo y la entrada a partir del precio de compra, la tasación estimada y el porcentaje que financia el banco. También estima los impuestos y gastos de la operación.</p>
+        <p>Compara ofertas de <strong>hipoteca fija</strong> por cuota, TAE y coste total. Añade los productos vinculados para ver si el descuento en el tipo compensa su coste y consulta cómo evoluciona la deuda en la tabla de amortización.</p>
+      </div>
+    </header>
+
+    <p id="status" role="status" class="note" hidden></p>
+
+    <form id="simulation-form" class="layout" novalidate>
+      <section class="card" aria-labelledby="mortgage-heading">
+        <div class="card-header mortgage-header">
+          <h2 id="mortgage-heading"><svg class="ui-icon" aria-hidden="true"><use href="#icon-bank"></use></svg> <span id="mortgage-title">Nueva hipoteca</span></h2>
+          <button type="button" class="secondary" id="clear-mortgage" aria-label="Limpiar formulario de hipoteca"><svg class="ui-icon" aria-hidden="true"><use href="#icon-restore"></use></svg> Limpiar</button>
+        </div>
+        <div class="purchase-fields">
+          <div class="field-row">
+            <label><span>Nombre de la simulación <span class="required-mark" aria-hidden="true">*</span></span>
+              <input name="name" maxlength="120" placeholder="Hipoteca Banco A" required>
+            </label>
+            <div class="bank-field">
+              <label for="bank-entity"><span><svg class="ui-icon" aria-hidden="true"><use href="#icon-bank"></use></svg> Entidad bancaria <span class="required-mark" aria-hidden="true">*</span></span></label>
+              <div id="bank-picker" class="bank-picker">
+                <input id="bank-entity" name="entity" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="bank-options" maxlength="120" placeholder="Elige o escribe un banco" autocomplete="off" required>
+                <button id="bank-toggle" type="button" class="bank-toggle" aria-label="Mostrar entidades sugeridas" aria-controls="bank-options" tabindex="-1"><svg class="ui-icon" aria-hidden="true"><use href="#icon-chevron"></use></svg></button>
+                <ul id="bank-options" class="bank-options" role="listbox" aria-label="Entidades sugeridas" hidden></ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-row field-row-three">
+            <div class="calculated-field">
+              <div class="field-heading">
+                <label for="property-price">Precio de compra <span class="required-mark" aria-hidden="true">*</span></label>
+                <span class="field-hint">
+                  <button type="button" class="hint-button" aria-label="Información sobre el precio de compra" aria-describedby="property-price-tip"><svg class="ui-icon" aria-hidden="true"><use href="#icon-info"></use></svg></button>
+                  <span id="property-price-tip" class="field-tip" role="tooltip">Precio acordado, antes de impuestos y gastos.</span>
+                </span>
+              </div>
+              <span class="with-unit"><input id="property-price" name="property_price" inputmode="decimal" placeholder="250.000" required><span>€</span></span>
+            </div>
+            <div class="calculated-field">
+              <div class="field-heading">
+                <label for="appraisal-value">Tasación estimada</label>
+                <span class="field-hint">
+                  <button type="button" class="hint-button" aria-label="Información sobre la tasación estimada" aria-describedby="appraisal-value-tip"><svg class="ui-icon" aria-hidden="true"><use href="#icon-info"></use></svg></button>
+                  <span id="appraisal-value-tip" class="field-tip" role="tooltip">Si es menor que el precio, se usa para la financiación.</span>
+                </span>
+              </div>
+              <span class="with-unit"><input id="appraisal-value" name="appraisal_value" inputmode="decimal" placeholder="Opcional"><span>€</span></span>
+            </div>
+            <div class="range-field">
+              <div class="field-heading">
+                <label for="financing-percent">Financiable</label>
+                <span class="field-hint">
+                  <button type="button" class="hint-button" aria-label="Información sobre el porcentaje financiable" aria-describedby="financing-tip"><svg class="ui-icon" aria-hidden="true"><use href="#icon-info"></use></svg></button>
+                  <span id="financing-tip" class="field-tip" role="tooltip">Se aplica al menor valor entre el precio y la tasación.</span>
+                </span>
+              </div>
+              <div class="range-control">
+                <input id="financing-percent" name="financing_percent" type="range" min="50" max="100" step="1" value="80">
+                <output id="financing-label" for="financing-percent">80 %</output>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-row field-row-three">
+            <div class="calculated-field">
+              <div class="field-heading">
+                <span id="entry-label">Entrada</span>
+                <span class="field-hint">
+                  <button type="button" class="hint-button" aria-label="Información sobre la entrada" aria-describedby="entry-tip"><svg class="ui-icon" aria-hidden="true"><use href="#icon-info"></use></svg></button>
+                  <span id="entry-tip" class="field-tip" role="tooltip">Precio de compra menos préstamo.</span>
+                </span>
+              </div>
+              <span class="with-unit"><output id="entry-preview" class="calculated-value" aria-labelledby="entry-label" aria-describedby="entry-unit">0,00</output><span id="entry-unit">€</span></span>
+            </div>
+            <div class="calculated-field">
+              <div class="field-heading">
+                <label for="purchase-costs">Gastos adicionales</label>
+                <div class="field-hint">
+                  <button type="button" class="hint-button" aria-label="Cómo se estiman los gastos adicionales" aria-describedby="purchase-costs-breakdown"><svg class="ui-icon" aria-hidden="true"><use href="#icon-info"></use></svg></button>
+                  <div id="purchase-costs-breakdown" class="field-tip costs-breakdown" role="tooltip">
+                    <strong>Desglose orientativo de los gastos</strong>
+                    <dl class="cost-lines">
+                      <div><dt>Nota simple</dt><dd>11 €</dd></div>
+                      <div><dt>Certificado urbanístico</dt><dd>40 €</dd></div>
+                      <div><dt>Tasación oficial</dt><dd>400 €</dd></div>
+                      <div><dt>Copias de escritura</dt><dd>200 €</dd></div>
+                      <div><dt>Gestoría de compra</dt><dd>350 €</dd></div>
+                      <div><dt>Notaría de compra</dt><dd id="notary-cost">0,00 €</dd></div>
+                      <div><dt>Registro</dt><dd id="registry-cost">0,00 €</dd></div>
+                    </dl>
+                    <ul class="cost-notes">
+                      <li>Notaría de compra: <span id="notary-rate"></span> del precio.</li>
+                      <li>Registro: <span id="registry-rate"></span> del precio.</li>
+                      <li>La tasa del certificado depende del municipio y puede pagarla el vendedor.</li>
+                      <li>El banco paga la notaría del préstamo.</li>
+                      <li id="purchase-costs-hint">Déjalo vacío para usar la estimación automática.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <span class="with-unit"><input id="purchase-costs" name="additional_purchase_costs" inputmode="decimal" aria-describedby="purchase-costs-hint"><span>€</span></span>
+            </div>
+            <div class="range-field">
+              <div class="field-heading">
+                <label for="purchase-tax-percent">IVA / ITP</label>
+                <span class="field-hint">
+                  <button type="button" class="hint-button" aria-label="Información sobre el IVA o ITP" aria-describedby="purchase-tax-tip"><svg class="ui-icon" aria-hidden="true"><use href="#icon-info"></use></svg></button>
+                  <span id="purchase-tax-tip" class="field-tip" role="tooltip">Estimado sobre el precio. Ajusta el tipo según la vivienda y la comunidad.</span>
+                </span>
+              </div>
+              <div class="range-control">
+                <input id="purchase-tax-percent" name="vat_itp_percent" type="range" min="0" max="25" step="0.1" value="10">
+                <output id="purchase-tax-label" for="purchase-tax-percent">10 %</output>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-row field-row-three">
+            <div class="calculated-field">
+              <div class="field-heading">
+                <label for="term-years"><svg class="ui-icon" aria-hidden="true"><use href="#icon-calendar"></use></svg> Plazo de la hipoteca <span class="required-mark" aria-hidden="true">*</span></label>
+                <span class="field-hint">
+                  <button type="button" class="hint-button" aria-label="Información sobre el plazo de la hipoteca" aria-describedby="term-years-tip"><svg class="ui-icon" aria-hidden="true"><use href="#icon-info"></use></svg></button>
+                  <span id="term-years-tip" class="field-tip" role="tooltip">Años para devolver el préstamo.</span>
+                </span>
+              </div>
+              <span class="with-unit"><input id="term-years" name="term_years" type="number" min="1" max="50" step="1" value="30" required><span>años</span></span>
+            </div>
+            <div class="calculated-field">
+              <div class="field-heading">
+                <label for="base-tin">TIN base <span class="required-mark" aria-hidden="true">*</span></label>
+                <span class="field-hint">
+                  <button type="button" class="hint-button" aria-label="Información sobre el TIN base" aria-describedby="base-tin-tip"><svg class="ui-icon" aria-hidden="true"><use href="#icon-info"></use></svg></button>
+                  <span id="base-tin-tip" class="field-tip" role="tooltip">Interés anual antes de bonificaciones.</span>
+                </span>
+              </div>
+              <span class="with-unit"><input id="base-tin" name="base_tin_percent" inputmode="decimal" value="3,15" required><span>%</span></span>
+            </div>
+            <div class="calculated-field">
+              <div class="field-heading">
+                <label for="opening-fee">Comisión de apertura</label>
+                <span class="field-hint">
+                  <button type="button" class="hint-button" aria-label="Información sobre la comisión de apertura" aria-describedby="opening-fee-tip"><svg class="ui-icon" aria-hidden="true"><use href="#icon-info"></use></svg></button>
+                  <span id="opening-fee-tip" class="field-tip" role="tooltip">Comisión inicial del banco, si aplica.</span>
+                </span>
+              </div>
+              <span class="with-unit"><input id="opening-fee" name="opening_fee" inputmode="decimal" value="0"><span>€</span></span>
+            </div>
+          </div>
+        </div>
+        <section class="mortgage-summary" aria-labelledby="summary-heading">
+          <h3 id="summary-heading"><svg class="ui-icon" aria-hidden="true"><use href="#icon-summary"></use></svg> Resumen</h3>
+          <dl class="balance-summary">
+            <div><dt>Limitante de financiación</dt><dd id="financing-limit">—</dd></div>
+            <div><dt>Préstamo estimado</dt><dd id="loan-preview">0,00 €</dd></div>
+            <div><dt>Entrada (importe no cubierto por la hipoteca)</dt><dd id="summary-entry">0,00 €</dd></div>
+            <div><dt>Impuestos de compra</dt><dd id="summary-tax">0,00 €</dd></div>
+            <div><dt>Ahorro requerido</dt><dd id="outlay-preview">0,00 €</dd></div>
+          </dl>
+        </section>
+        <div class="mortgage-actions">
+          <button type="submit" class="mortgage-submit"><svg class="ui-icon" aria-hidden="true"><use href="#icon-calculator"></use></svg> <span id="mortgage-submit-label">Calcular</span></button>
+          <span id="mortgage-status" class="mortgage-status" role="status"></span>
+        </div>
+      </section>
+
+      <section class="card products-panel" aria-labelledby="products-heading">
+        <div class="card-header">
+          <h2 id="products-heading"><svg class="ui-icon" aria-hidden="true"><use href="#icon-products"></use></svg> Productos</h2>
+          <button type="button" class="secondary" id="open-catalog" aria-haspopup="dialog"><svg class="ui-icon" aria-hidden="true"><use href="#icon-catalog"></use></svg> Catálogo</button>
+        </div>
+        <div class="product-picker">
+          <label>Producto del catálogo
+            <select id="product-select"></select>
+          </label>
+          <button type="button" class="secondary" id="link-product" aria-label="Añadir producto" title="Añadir producto"><svg class="ui-icon" aria-hidden="true"><use href="#icon-add"></use></svg></button>
+        </div>
+        <p id="linked-cost-info" class="product-cost-note"><svg class="ui-icon" aria-hidden="true"><use href="#icon-info"></use></svg> Los importes de Entidad y Por libre son anuales.</p>
+        <div id="linked-products"></div>
+      </section>
+    </form>
+
+    <section class="card" aria-labelledby="comparison-heading">
+      <div class="card-header comparison-header">
+        <h2 id="comparison-heading"><svg class="ui-icon" aria-hidden="true"><use href="#icon-summary"></use></svg> Comparativa de hipotecas</h2>
+        <span id="comparison-status" role="status"></span>
+      </div>
+      <div id="saved-simulations"></div>
+    </section>
+
+    <section class="card simulator-guide" aria-labelledby="guide-heading">
+      <h2 id="guide-heading"><svg class="ui-icon" aria-hidden="true"><use href="#icon-guide"></use></svg> Cómo usar este simulador</h2>
+      <ol class="guide-steps" role="list">
+        <li>
+          <h3><svg class="ui-icon" aria-hidden="true"><use href="#icon-bank"></use></svg> Rellena la oferta</h3>
+          <p>Introduce el precio, la financiación, el TIN y el plazo. Consulta la entrada y el ahorro requerido en el <strong>Resumen</strong>.</p>
+        </li>
+        <li>
+          <h3><svg class="ui-icon" aria-hidden="true"><use href="#icon-products"></use></svg> Añade los productos vinculados</h3>
+          <p>Selecciona los productos de la oferta e indica su coste anual con el banco, por libre y la bonificación que aportan.</p>
+        </li>
+        <li>
+          <h3><svg class="ui-icon" aria-hidden="true"><use href="#icon-summary"></use></svg> Calcula y compara</h3>
+          <p>Guarda cada oferta con <strong>Calcular</strong>. Revisa la diferencia con y sin bonificaciones y abre la tabla de amortización.</p>
+        </li>
+      </ol>
+      <p class="guide-note"><svg class="ui-icon" aria-hidden="true"><use href="#icon-info"></use></svg> Las simulaciones y el catálogo se guardan en este navegador.</p>
+    </section>
+
+    <footer class="page-footer">
+      <p class="page-footer-credit">Creado por <a href="https://github.com/diego-gv">diego-gv</a> · <a href="LICENSE">Licencia MIT</a></p>
+      <div class="page-footer-brand">
+        <strong>Simulador de hipotecas</strong>
+        <span id="app-version" class="version-tag" title="Versión de la aplicación"></span>
+      </div>
+      <a class="back-to-top" href="#page-title">Volver arriba <svg class="ui-icon" aria-hidden="true"><use href="#icon-arrow-up"></use></svg></a>
+    </footer>
+  </main>
+
+  <dialog id="data-dialog" aria-labelledby="data-heading">
+    <div class="dialog-header">
+      <h2 id="data-heading">Importar o exportar datos</h2>
+      <form method="dialog"><button class="dialog-close" type="submit" aria-label="Cerrar" autofocus>✕</button></form>
+    </div>
+    <div class="dialog-body data-body">
+      <p>La copia incluye las hipotecas guardadas y el catálogo de productos.</p>
+      <p>Última modificación: <span id="data-last-modified"></span></p>
+      <div id="data-storage-warning" role="status"></div>
+      <div class="data-field">
+        <label for="data-export">Código para exportar</label>
+        <textarea id="data-export" rows="3" readonly spellcheck="false"></textarea>
+        <div class="data-copy-actions">
+          <button id="copy-data" class="secondary" type="button" disabled>Copiar código</button>
+          <span id="copy-data-status" role="status"></span>
+        </div>
+      </div>
+      <form id="data-import-form" class="data-field">
+        <label for="data-import">Código para importar</label>
+        <textarea id="data-import" rows="3" required spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+        <button id="import-data" type="submit">Revisar e importar</button>
+        <p id="data-import-status" role="status"></p>
+      </form>
+      <div class="data-clear">
+        <button id="clear" class="secondary danger" type="button"><svg class="ui-icon" aria-hidden="true"><use href="#icon-trash"></use></svg> Limpiar datos</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="catalog-dialog" aria-labelledby="catalog-heading">
+    <div class="dialog-header">
+      <h2 id="catalog-heading"><svg class="ui-icon" aria-hidden="true"><use href="#icon-catalog"></use></svg> Catálogo de productos</h2>
+      <form method="dialog"><button class="dialog-close" type="submit" aria-label="Cerrar" autofocus>✕</button></form>
+    </div>
+    <div class="dialog-body">
+      <p id="catalog-status" role="status" class="note" hidden></p>
+      <div id="catalog-storage-warning" role="status"></div>
+      <p id="catalog-cost-info" class="product-cost-note"><svg class="ui-icon" aria-hidden="true"><use href="#icon-info"></use></svg> Los importes de Entidad y Por libre son anuales.</p>
+      <form id="catalog-form" novalidate>
+        <div class="catalog-fields">
+          <label><span>Nombre <span class="required-mark" aria-hidden="true">*</span></span>
+            <input name="catalog_name" maxlength="100" placeholder="Seguro del hogar" required>
+          </label>
+          <label><span>Categoría <span class="required-mark" aria-hidden="true">*</span></span>
+            <select name="category" required></select>
+          </label>
+          <label>Entidad
+            <span class="with-unit"><input name="annual_cost_with_bank" inputmode="decimal" value="0" aria-describedby="catalog-cost-info"><span>€</span></span>
+          </label>
+          <label>Por libre
+            <span class="with-unit"><input name="annual_cost_external" inputmode="decimal" value="0" aria-describedby="catalog-cost-info"><span>€</span></span>
+          </label>
+          <label>Bonificación
+            <span class="with-unit"><input name="bonus_percent" inputmode="decimal" value="0"><span>%</span></span>
+          </label>
+          <div class="catalog-form-actions">
+            <button id="save-product" type="submit"><svg class="ui-icon" aria-hidden="true"><use href="#icon-add"></use></svg> Añadir producto</button>
+            <button id="cancel-edit" class="secondary" type="button" hidden><svg class="ui-icon" aria-hidden="true"><use href="#icon-close"></use></svg> Cancelar edición</button>
+          </div>
+        </div>
+      </form>
+      <div id="catalog-products"></div>
+    </div>
+  </dialog>
+
+  <dialog id="details" aria-labelledby="details-title">
+    <div class="dialog-header">
+      <h2 id="details-title"></h2>
+      <form method="dialog"><button class="dialog-close" type="submit" aria-label="Cerrar" autofocus>✕</button></form>
+    </div>
+    <div class="dialog-body">
+      <p id="amortization-error" class="note warning" role="alert" hidden></p>
+      <div id="details-content"></div>
+    </div>
+  </dialog>
+</body>
+</html>
