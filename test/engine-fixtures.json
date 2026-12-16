@@ -1,0 +1,533 @@
+[
+  {
+    "input": {
+      "name": "Interés fijo y productos vinculados",
+      "entity": "Banco de prueba",
+      "property_price": "250000.00",
+      "down_payment": "50000.00",
+      "additional_purchase_costs": "3000.00",
+      "vat_itp_percent": "10.0000",
+      "base_tin_percent": "3.5000",
+      "term_years": "30",
+      "loan_apr_costs": {
+        "opening_fee": "900.00"
+      },
+      "products": [
+        {
+          "id": "Hogar",
+          "category": "seguros",
+          "name": "Hogar",
+          "annual_cost_with_bank": "420.00",
+          "annual_cost_external": "300.00",
+          "bonus_percent": "0.1000"
+        },
+        {
+          "id": "Vida",
+          "category": "seguros",
+          "name": "Vida",
+          "annual_cost_with_bank": "600.00",
+          "annual_cost_external": "0.00",
+          "bonus_percent": "0.1500"
+        },
+        {
+          "id": "Externo",
+          "category": "seguros",
+          "name": "Externo",
+          "annual_cost_with_bank": "0.00",
+          "annual_cost_external": "120.00",
+          "bonus_percent": "0.0000"
+        }
+      ]
+    },
+    "result": {
+      "name": "Interés fijo y productos vinculados",
+      "entity": "Banco de prueba",
+      "loan_amount": "200000.00",
+      "initial_outlay": "78900.00",
+      "bonus_total_percent": "0.2500",
+      "with_bonus": {
+        "name": "Con bonificacion",
+        "tin_percent": "3.2500",
+        "official_apr_percent": "4.1182",
+        "monthly_mortgage_payment": "870.41",
+        "monthly_products_cost": "85.00",
+        "total_monthly_payment": "955.41",
+        "total_interest": "113349.37",
+        "total_products_cost": "30600.00",
+        "total_cost": "422847.60"
+      },
+      "without_bonus": {
+        "name": "Sin bonificacion",
+        "tin_percent": "3.5000",
+        "official_apr_percent": "3.5942",
+        "monthly_mortgage_payment": "898.09",
+        "monthly_products_cost": "35.00",
+        "total_monthly_payment": "933.09",
+        "total_interest": "123311.97",
+        "total_products_cost": "12600.00",
+        "total_cost": "414812.40"
+      },
+      "product_analysis": [
+        {
+          "id": "Hogar",
+          "name": "Hogar",
+          "category": "seguros",
+          "annual_cost_with_bonus": "420.00",
+          "annual_cost_without_bonus": "300.00",
+          "estimated_annual_savings": "132.86",
+          "annual_net_balance": "12.86"
+        },
+        {
+          "id": "Vida",
+          "name": "Vida",
+          "category": "seguros",
+          "annual_cost_with_bonus": "600.00",
+          "annual_cost_without_bonus": "0.00",
+          "estimated_annual_savings": "199.30",
+          "annual_net_balance": "-400.70"
+        },
+        {
+          "id": "Externo",
+          "name": "Externo",
+          "category": "seguros",
+          "annual_cost_with_bonus": "0.00",
+          "annual_cost_without_bonus": "120.00",
+          "estimated_annual_savings": "0",
+          "annual_net_balance": "120.00"
+        }
+      ],
+      "comparison": {
+        "monthly_difference": "22.32",
+        "total_difference": "8035.20"
+      }
+    },
+    "schedule_edges": {
+      "with_bonus": [
+        {
+          "installment_number": 1,
+          "month_label": "Mes 1",
+          "payment": "870.41",
+          "interest": "541.67",
+          "principal": "328.74",
+          "remaining_balance": "199671.26"
+        },
+        {
+          "installment_number": 360,
+          "month_label": "Mes 360",
+          "payment": "872.18",
+          "interest": "2.36",
+          "principal": "869.82",
+          "remaining_balance": "0.00"
+        }
+      ],
+      "without_bonus": [
+        {
+          "installment_number": 1,
+          "month_label": "Mes 1",
+          "payment": "898.09",
+          "interest": "583.33",
+          "principal": "314.76",
+          "remaining_balance": "199685.24"
+        },
+        {
+          "installment_number": 360,
+          "month_label": "Mes 360",
+          "payment": "897.66",
+          "interest": "2.61",
+          "principal": "895.05",
+          "remaining_balance": "0.00"
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "name": "Tipo cero y ajuste de última cuota",
+      "entity": "Banco de prueba",
+      "property_price": "120000.00",
+      "down_payment": "20000.00",
+      "additional_purchase_costs": "0.00",
+      "vat_itp_percent": "0.0000",
+      "base_tin_percent": "0.0000",
+      "term_years": "10",
+      "loan_apr_costs": {
+        "opening_fee": "0.00"
+      },
+      "products": []
+    },
+    "result": {
+      "name": "Tipo cero y ajuste de última cuota",
+      "entity": "Banco de prueba",
+      "loan_amount": "100000.00",
+      "initial_outlay": "20000.00",
+      "bonus_total_percent": "0.0000",
+      "with_bonus": {
+        "name": "Con bonificacion",
+        "tin_percent": "0.0000",
+        "official_apr_percent": "0.0000",
+        "monthly_mortgage_payment": "833.33",
+        "monthly_products_cost": "0.00",
+        "total_monthly_payment": "833.33",
+        "total_interest": "0.00",
+        "total_products_cost": "0.00",
+        "total_cost": "119999.60"
+      },
+      "without_bonus": {
+        "name": "Sin bonificacion",
+        "tin_percent": "0.0000",
+        "official_apr_percent": "0.0000",
+        "monthly_mortgage_payment": "833.33",
+        "monthly_products_cost": "0.00",
+        "total_monthly_payment": "833.33",
+        "total_interest": "0.00",
+        "total_products_cost": "0.00",
+        "total_cost": "119999.60"
+      },
+      "product_analysis": [],
+      "comparison": {
+        "monthly_difference": "0.00",
+        "total_difference": "0.00"
+      }
+    },
+    "schedule_edges": {
+      "with_bonus": [
+        {
+          "installment_number": 1,
+          "month_label": "Mes 1",
+          "payment": "833.33",
+          "interest": "0.00",
+          "principal": "833.33",
+          "remaining_balance": "99166.67"
+        },
+        {
+          "installment_number": 120,
+          "month_label": "Mes 120",
+          "payment": "833.73",
+          "interest": "0.00",
+          "principal": "833.73",
+          "remaining_balance": "0.00"
+        }
+      ],
+      "without_bonus": [
+        {
+          "installment_number": 1,
+          "month_label": "Mes 1",
+          "payment": "833.33",
+          "interest": "0.00",
+          "principal": "833.33",
+          "remaining_balance": "99166.67"
+        },
+        {
+          "installment_number": 120,
+          "month_label": "Mes 120",
+          "payment": "833.73",
+          "interest": "0.00",
+          "principal": "833.73",
+          "remaining_balance": "0.00"
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "name": "Bonificación superior al TIN",
+      "entity": "Banco de prueba",
+      "property_price": "200000.00",
+      "down_payment": "10000.00",
+      "additional_purchase_costs": "0.00",
+      "vat_itp_percent": "0.0000",
+      "base_tin_percent": "0.1000",
+      "term_years": "15",
+      "loan_apr_costs": {
+        "opening_fee": "0.00"
+      },
+      "products": [
+        {
+          "id": "Hogar",
+          "category": "seguros",
+          "name": "Hogar",
+          "annual_cost_with_bank": "200.00",
+          "annual_cost_external": "100.00",
+          "bonus_percent": "0.5000"
+        }
+      ]
+    },
+    "result": {
+      "name": "Bonificación superior al TIN",
+      "entity": "Banco de prueba",
+      "loan_amount": "190000.00",
+      "initial_outlay": "10000.00",
+      "bonus_total_percent": "0.5000",
+      "with_bonus": {
+        "name": "Con bonificacion",
+        "tin_percent": "0.0000",
+        "official_apr_percent": "0.2086",
+        "monthly_mortgage_payment": "1055.56",
+        "monthly_products_cost": "16.67",
+        "total_monthly_payment": "1072.23",
+        "total_interest": "0.00",
+        "total_products_cost": "3000.60",
+        "total_cost": "203001.40"
+      },
+      "without_bonus": {
+        "name": "Sin bonificacion",
+        "tin_percent": "0.1000",
+        "official_apr_percent": "0.1001",
+        "monthly_mortgage_payment": "1063.54",
+        "monthly_products_cost": "8.33",
+        "total_monthly_payment": "1071.87",
+        "total_interest": "1436.48",
+        "total_products_cost": "1499.40",
+        "total_cost": "202936.60"
+      },
+      "product_analysis": [
+        {
+          "id": "Hogar",
+          "name": "Hogar",
+          "category": "seguros",
+          "annual_cost_with_bonus": "200.00",
+          "annual_cost_without_bonus": "100.00",
+          "estimated_annual_savings": "95.76",
+          "annual_net_balance": "-4.24"
+        }
+      ],
+      "comparison": {
+        "monthly_difference": "0.36",
+        "total_difference": "64.80"
+      }
+    },
+    "schedule_edges": {
+      "with_bonus": [
+        {
+          "installment_number": 1,
+          "month_label": "Mes 1",
+          "payment": "1055.56",
+          "interest": "0.00",
+          "principal": "1055.56",
+          "remaining_balance": "188944.44"
+        },
+        {
+          "installment_number": 180,
+          "month_label": "Mes 180",
+          "payment": "1054.76",
+          "interest": "0.00",
+          "principal": "1054.76",
+          "remaining_balance": "0.00"
+        }
+      ],
+      "without_bonus": [
+        {
+          "installment_number": 1,
+          "month_label": "Mes 1",
+          "payment": "1063.54",
+          "interest": "15.83",
+          "principal": "1047.71",
+          "remaining_balance": "188952.29"
+        },
+        {
+          "installment_number": 180,
+          "month_label": "Mes 180",
+          "payment": "1062.82",
+          "interest": "0.09",
+          "principal": "1062.73",
+          "remaining_balance": "0.00"
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "name": "Plazo máximo y fracciones de céntimo",
+      "entity": "Banco de prueba",
+      "property_price": "493729.37",
+      "down_payment": "98745.87",
+      "additional_purchase_costs": "1210.39",
+      "vat_itp_percent": "7.2187",
+      "base_tin_percent": "2.6179",
+      "term_years": "50",
+      "loan_apr_costs": {
+        "opening_fee": "123.40"
+      },
+      "products": [
+        {
+          "id": "Hogar",
+          "category": "seguros",
+          "name": "Hogar",
+          "annual_cost_with_bank": "180.18",
+          "annual_cost_external": "135.13",
+          "bonus_percent": "0.1125"
+        }
+      ]
+    },
+    "result": {
+      "name": "Plazo máximo y fracciones de céntimo",
+      "entity": "Banco de prueba",
+      "loan_amount": "394983.50",
+      "initial_outlay": "135720.50",
+      "bonus_total_percent": "0.1125",
+      "with_bonus": {
+        "name": "Con bonificacion",
+        "tin_percent": "2.5054",
+        "official_apr_percent": "2.6026",
+        "monthly_mortgage_payment": "1155.16",
+        "monthly_products_cost": "15.02",
+        "total_monthly_payment": "1170.18",
+        "total_interest": "298108.22",
+        "total_products_cost": "9012.00",
+        "total_cost": "837828.50"
+      },
+      "without_bonus": {
+        "name": "Sin bonificacion",
+        "tin_percent": "2.6179",
+        "official_apr_percent": "2.6512",
+        "monthly_mortgage_payment": "1181.19",
+        "monthly_products_cost": "11.26",
+        "total_monthly_payment": "1192.45",
+        "total_interest": "313727.53",
+        "total_products_cost": "6756.00",
+        "total_cost": "851190.50"
+      },
+      "product_analysis": [
+        {
+          "id": "Hogar",
+          "name": "Hogar",
+          "category": "seguros",
+          "annual_cost_with_bonus": "180.18",
+          "annual_cost_without_bonus": "135.13",
+          "estimated_annual_savings": "312.36",
+          "annual_net_balance": "267.31"
+        }
+      ],
+      "comparison": {
+        "monthly_difference": "-22.27",
+        "total_difference": "-13362.00"
+      }
+    },
+    "schedule_edges": {
+      "with_bonus": [
+        {
+          "installment_number": 1,
+          "month_label": "Mes 1",
+          "payment": "1155.16",
+          "interest": "824.66",
+          "principal": "330.50",
+          "remaining_balance": "394653.00"
+        },
+        {
+          "installment_number": 600,
+          "month_label": "Mes 600",
+          "payment": "1150.88",
+          "interest": "2.40",
+          "principal": "1148.48",
+          "remaining_balance": "0.00"
+        }
+      ],
+      "without_bonus": [
+        {
+          "installment_number": 1,
+          "month_label": "Mes 1",
+          "payment": "1181.19",
+          "interest": "861.69",
+          "principal": "319.50",
+          "remaining_balance": "394664.00"
+        },
+        {
+          "installment_number": 600,
+          "month_label": "Mes 600",
+          "payment": "1178.22",
+          "interest": "2.56",
+          "principal": "1175.66",
+          "remaining_balance": "0.00"
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "name": "Comisión de apertura superior al préstamo",
+      "entity": "Banco de prueba",
+      "property_price": "100.00",
+      "down_payment": "0.00",
+      "additional_purchase_costs": "0.00",
+      "vat_itp_percent": "0.0000",
+      "base_tin_percent": "3.5000",
+      "term_years": "1",
+      "loan_apr_costs": {
+        "opening_fee": "101.00"
+      },
+      "products": []
+    },
+    "result": {
+      "name": "Comisión de apertura superior al préstamo",
+      "entity": "Banco de prueba",
+      "loan_amount": "100.00",
+      "initial_outlay": "101.00",
+      "bonus_total_percent": "0.0000",
+      "with_bonus": {
+        "name": "Con bonificacion",
+        "tin_percent": "3.5000",
+        "official_apr_percent": "0",
+        "monthly_mortgage_payment": "8.49",
+        "monthly_products_cost": "0.00",
+        "total_monthly_payment": "8.49",
+        "total_interest": "1.90",
+        "total_products_cost": "0.00",
+        "total_cost": "202.88"
+      },
+      "without_bonus": {
+        "name": "Sin bonificacion",
+        "tin_percent": "3.5000",
+        "official_apr_percent": "0",
+        "monthly_mortgage_payment": "8.49",
+        "monthly_products_cost": "0.00",
+        "total_monthly_payment": "8.49",
+        "total_interest": "1.90",
+        "total_products_cost": "0.00",
+        "total_cost": "202.88"
+      },
+      "product_analysis": [],
+      "comparison": {
+        "monthly_difference": "0.00",
+        "total_difference": "0.00"
+      }
+    },
+    "schedule_edges": {
+      "with_bonus": [
+        {
+          "installment_number": 1,
+          "month_label": "Mes 1",
+          "payment": "8.49",
+          "interest": "0.29",
+          "principal": "8.20",
+          "remaining_balance": "91.80"
+        },
+        {
+          "installment_number": 12,
+          "month_label": "Mes 12",
+          "payment": "8.51",
+          "interest": "0.02",
+          "principal": "8.49",
+          "remaining_balance": "0.00"
+        }
+      ],
+      "without_bonus": [
+        {
+          "installment_number": 1,
+          "month_label": "Mes 1",
+          "payment": "8.49",
+          "interest": "0.29",
+          "principal": "8.20",
+          "remaining_balance": "91.80"
+        },
+        {
+          "installment_number": 12,
+          "month_label": "Mes 12",
+          "payment": "8.51",
+          "interest": "0.02",
+          "principal": "8.49",
+          "remaining_balance": "0.00"
+        }
+      ]
+    }
+  }
+]
