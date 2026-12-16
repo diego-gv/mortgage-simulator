@@ -8,11 +8,15 @@ Compara ofertas de hipoteca fija y estima cuánto necesitas ahorrar para comprar
 
 ## Empezar
 
-Abre [`index.html`](index.html) en tu navegador desde una copia local del repositorio. La aplicación funciona con HTML, CSS y JavaScript, sin instalación ni servidor.
+Abre el [simulador en línea](https://diego-gv.github.io/mortgage-simulator/) o abre [`index.html`](index.html) en tu navegador desde una copia local del repositorio. La aplicación funciona con HTML, CSS y JavaScript y se puede usar directamente desde el archivo.
 
 1. **Rellena la oferta.** Introduce el precio de compra, la tasación estimada si la conoces, el porcentaje financiable, el TIN y el plazo. Consulta la entrada y el ahorro requerido en **Resumen**.
 2. **Añade los productos vinculados.** Selecciónalos en **Productos** e indica su coste anual con la entidad, por libre y la bonificación que aportan. Usa **Catálogo** para añadir o ajustar productos.
 3. **Calcula y compara.** Pulsa **Calcular** para guardar cada oferta en **Comparativa de hipotecas**. Compara los escenarios con y sin bonificación y abre **Amortización** para consultar cómo baja el saldo pendiente en cada cuota.
+
+**Mejor opción** marca la oferta con el menor coste final, tomando el escenario más barato de cada oferta. Las diferencias mensual y total se calculan restando el coste sin bonificación al coste con bonificación. Un valor negativo indica que el escenario con bonificación cuesta menos. Si la oferta carece de productos vinculados, la tabla muestra un guion en el escenario bonificado y en las diferencias.
+
+Desde cada oferta, usa **Editar hipoteca** para cambiar la simulación guardada o **Copiar datos de la hipoteca** para usarla como punto de partida de otra.
 
 ## Cómo se calcula la hipoteca
 
@@ -25,13 +29,13 @@ Abre [`index.html`](index.html) en tu navegador desde una copia local del reposi
 
 ## Mis datos
 
-> El catálogo de productos y las simulaciones guardadas se conservan en el navegador mediante `localStorage`.
+El catálogo de productos y las simulaciones guardadas se conservan en el navegador mediante `localStorage`. Los datos del archivo local, de `localhost` y de GitHub Pages se guardan por separado.
 
-Para llevarte tus datos a otro navegador, pulsa **Mis datos** en la cabecera y copia el código de exportación. Para restaurarlos, pega el código en **Código para importar**, pulsa **Revisar e importar** y confirma el reemplazo del perfil completo.
+Para llevarte tus datos a otro navegador, pulsa **Mis datos** en la cabecera y copia el código de exportación completo, incluido el prefijo `MS1:`. La copia contiene el catálogo y todas las simulaciones guardadas. Para restaurarlos, pega el código en **Código para importar**, pulsa **Revisar e importar** y confirma el reemplazo del perfil completo.
 
 Al revisar una copia se muestran la versión con la que se exportó y la última modificación del perfil en UTC. La fecha se conserva al importar.
 
-En **Mis datos**, pulsa **Limpiar datos** y confirma para borrar las simulaciones guardadas y restaurar el catálogo inicial. Los datos del archivo local, de `localhost` y de GitHub Pages se guardan por separado.
+En **Mis datos**, pulsa **Limpiar datos** y confirma para borrar las simulaciones guardadas y restaurar el catálogo inicial.
 
 ## Mantener el proyecto
 
@@ -53,10 +57,12 @@ Con Node.js 22 o posterior, ejecuta las pruebas del motor desde la raíz.
 node test/simulation.test.mjs
 ```
 
-Para comprobar **Mis datos**, ejecuta `python3 -m http.server 8000` desde la raíz y abre <http://localhost:8000/test/mis-datos.html>. Los escenarios usan almacenamiento aislado.
+Para comprobar **Mis datos**, inicia un servidor local desde la raíz del repositorio.
 
-### GitHub Pages
+```sh
+python3 -m http.server 8000
+```
 
-En **Settings → Pages**, elige **Deploy from a branch** y selecciona la rama que contiene la aplicación y **/ (root)**. El archivo [`.nojekyll`](.nojekyll) permite que GitHub Pages publique directamente los archivos estáticos. [Documentación de GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)
+Abre <http://localhost:8000/test/mis-datos.html> para comprobar el borrado del perfil, la importación de copias y la recuperación ante fallos de guardado. Las pruebas usan almacenamiento aislado.
 
 El proyecto se distribuye con la [licencia MIT](LICENSE).
